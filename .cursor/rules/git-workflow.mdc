@@ -12,7 +12,7 @@ alwaysApply: true
 - When Cursor provides a stack workflow, create/register the stack there too and verify the complete chain in the stack preview.
 - For stacked PRs targeting a non-default branch, manually link each PR to its Task in GitHub's Development relationship; closing keywords alone are ignored for non-default targets.
 - A Task normally produces one pull request. If it is too large, split it across several pull requests while keeping the same Task issue.
-- Update the GitHub Project status: Todo before work, In Progress when coding starts, In Review when the PR opens, and Done after merge and issue closure.
+- Update the GitHub Project status: Todo before work, In Progress when coding starts, In Review when the PR opens, and Done after a Task PR merges. Do not infer Story or Epic completion from child counts; moving a Story or Epic to Done must explicitly close it, and reopening it returns it to In Progress.
 - Branch format: `camera/<issue-number>-<short-kebab-title>`.
 - Commit format: `<type>(<scope>): <imperative summary> (#<issue>)`.
 - Allowed commit types: `feat`, `fix`, `test`, `docs`, `refactor`, `chore`, `ci`.

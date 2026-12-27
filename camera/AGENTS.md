@@ -22,7 +22,7 @@ Each Task normally produces one branch and one pull request. If a Task is too la
 
 ## Project status
 
-Todo means planned but not started. In Progress means implementation has started. In Review means the Task pull request is open. Done means the pull request is merged and the Task is closed. Update the parent Story and Epic when their work is complete.
+Todo means planned but not started. In Progress means implementation has started. In Review means the Task pull request is open. A merged Task PR moves the Task to Done and closes it. Stories and Epics are not marked Done automatically when all children finish; they may stay In Progress until explicitly accepted. Moving a Story or Epic to Done closes it, and reopening it moves it back to In Progress.
 
 ## Planned commands
 
@@ -37,6 +37,8 @@ Lint: `cargo clippy --all-targets -- -D warnings`
 Test: `cargo test`
 
 SQLx: `cargo sqlx prepare --check`
+
+Full check: `./scripts/check.sh`
 
 ## Database safety
 
