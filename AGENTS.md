@@ -30,7 +30,7 @@ In Progress: implementation has started on a branch.
 
 In Review: the Task PR is open and ready for review.
 
-Done: the PR is merged and the Task is closed. Update the parent Story and Epic when their work is complete.
+Done: a Task PR is merged and the Task is closed. Stories and Epics are not marked Done automatically when all children finish; they may remain In Progress until explicitly accepted. When a Story or Epic is moved to Done, close that issue. When it is reopened, move it back to In Progress.
 
 ## Branches
 
