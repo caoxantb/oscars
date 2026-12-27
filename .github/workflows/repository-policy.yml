@@ -1,0 +1,61 @@
+name: Repository policy
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    name: Validate branch, commit, and PR format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate metadata
+        env:
+          BASE_BRANCH: ${{ github.base_ref }}
+          BRANCH_NAME: ${{ github.head_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$BRANCH_NAME" =~ ^(camera|lights|action|chore|docs|ci)/[0-9]+-[a-z0-9-]+$ ]]; then
+            echo "Invalid branch name: $BRANCH_NAME"
+            echo "Expected: camera/<issue-number>-<short-kebab-title>"
+            exit 1
+          fi
+
+          if [[ ! "$PR_TITLE" =~ ^(feat|fix|test|docs|refactor|chore|ci)\([a-z0-9-]+\):\ .+\ \(#[0-9]+\)$ ]]; then
+            echo "Invalid pull request title: $PR_TITLE"
+            echo "Expected: <type>(<scope>): <Story title> (#<story-number>)"
+            exit 1
+          fi
+
+          for section in "## Story" "## Summary" "## Completed Tasks" "## Implementation notes" "## Verification" "## Risks and follow-up"; do
+            if [[ "$PR_BODY" != *"$section"* ]]; then
+              echo "Missing pull request section: $section"
+              exit 1
+            fi
+          done
+
+          if [[ "$PR_BODY" != *"Closes #"* && "$PR_BODY" != *"Refs #"* ]]; then
+            echo "The pull request must reference a GitHub issue with Closes # or Refs #."
+            exit 1
+          fi
+
+          git fetch origin "$BASE_BRANCH" --depth=1
+          while IFS= read -r commit_message; do
+            if [[ ! "$commit_message" =~ ^(feat|fix|test|docs|refactor|chore|ci)\([a-z0-9-]+\):\ .+\ \(#[0-9]+\)$ ]]; then
+              echo "Invalid commit message: $commit_message"
+              echo "Expected: <type>(<scope>): <imperative summary> (#<issue>)"
+              exit 1
+            fi
+          done < <(git log --format=%s "origin/$BASE_BRANCH..HEAD")
