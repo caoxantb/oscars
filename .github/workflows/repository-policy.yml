@@ -35,11 +35,11 @@ jobs:
 
           if [[ ! "$PR_TITLE" =~ ^(feat|fix|test|docs|refactor|chore|ci)\([a-z0-9-]+\):\ .+\ \(#[0-9]+\)$ ]]; then
             echo "Invalid pull request title: $PR_TITLE"
-            echo "Expected: <type>(<scope>): <Story title> (#<story-number>)"
+            echo "Expected: <type>(<scope>): <Task title> (#<task-number>)"
             exit 1
           fi
 
-          for section in "## Story" "## Summary" "## Completed Tasks" "## Implementation notes" "## Verification" "## Risks and follow-up"; do
+          for section in "## Task" "## Summary" "## Completed Tasks" "## Implementation notes" "## Verification" "## Risks and follow-up"; do
             if [[ "$PR_BODY" != *"$section"* ]]; then
               echo "Missing pull request section: $section"
               exit 1
