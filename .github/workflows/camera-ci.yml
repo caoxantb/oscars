@@ -1,0 +1,40 @@
+name: Camera CI
+
+on:
+  pull_request:
+    paths:
+      - "camera/**"
+      - ".github/workflows/camera-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "camera/**"
+      - ".github/workflows/camera-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  camera:
+    name: Camera checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: camera
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Rust build data
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: camera
+
+      - name: Run Camera checks
+        run: ./scripts/check.sh
