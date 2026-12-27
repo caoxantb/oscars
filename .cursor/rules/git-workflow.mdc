@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Git workflow
 
-- Work on one GitHub Story per branch and pull request.
+- Work on one GitHub Story at a time. Each Task normally gets its own branch and pull request.
 - Work on one Story at a time and read sibling Tasks and dependency links before starting a Task.
 - Run independent Tasks in parallel with separate pull requests targeting `main`.
 - Use stacked pull requests for dependent Tasks: each later pull request targets the previous branch until the chain is ready to merge, then retarget remaining pull requests to `main`.
@@ -13,9 +13,9 @@ alwaysApply: true
 - Branch format: `camera/<issue-number>-<short-kebab-title>`.
 - Commit format: `<type>(<scope>): <imperative summary> (#<issue>)`.
 - Allowed commit types: `feat`, `fix`, `test`, `docs`, `refactor`, `chore`, `ci`.
-- PR title format: `<type>(<scope>): <Story title> (#<story-number>)`.
+- PR title format: `<type>(<scope>): <Task title> (#<task-number>)`.
 - Target `main`.
 - Use `.github/pull_request_template.md`.
-- Use `Closes #<story-number>` only when the whole Story is complete.
+- Use `Closes #<task-number>` when the Task is complete. Close the parent Story only after all its Tasks are complete.
 - Keep changes limited to the assigned Story.
 - Never commit secrets, production data, or provider credentials.

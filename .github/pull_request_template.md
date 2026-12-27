@@ -1,6 +1,8 @@
-## Story
+## Task
 
 Closes #
+
+Parent Story:
 
 ## Summary
 
@@ -8,7 +10,7 @@ What changed and why?
 
 ## Completed Tasks
 
-- [ ] #
+- [ ] This Task is complete
 
 ## Implementation notes
 

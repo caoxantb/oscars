@@ -14,7 +14,7 @@ Work on one Camera Story at a time. Before starting a Task, read the sibling Tas
 
 Independent Tasks can run in parallel and should each target `main`. Dependent Tasks should use stacked pull requests: the first targets `main`, and later pull requests target the previous branch until the chain is ready to merge. Retarget remaining pull requests to `main` after their parent changes merge.
 
-Each Task normally produces one pull request. If a Task is too large for one review, split it into several pull requests while keeping the same Task issue.
+Each Task normally produces one branch and one pull request. If a Task is too large for one review, split it into several pull requests while keeping the same Task issue. Close the parent Story only after all of its Tasks are complete.
 
 ## Planned commands
 

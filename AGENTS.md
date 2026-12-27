@@ -2,7 +2,7 @@
 
 ## Work unit
 
-Work on one GitHub Story per branch and pull request. Tasks are the reviewable pieces of that Story.
+Work on one GitHub Story at a time. Each Task is normally one branch and one pull request. Tasks are the reviewable pieces of that Story.
 
 Story issue: include the full implementation context and acceptance criteria.
 
@@ -36,11 +36,11 @@ Keep commits focused. Do not mix unrelated cleanup with Story work.
 
 ## Pull requests
 
-Use one pull request per Story. Target `main`.
+Use one pull request per Task by default. A Story may be completed through several Task pull requests. Target `main` for independent Tasks.
 
-PR title format: `<type>(<scope>): <Story title> (#<story-number>)`
+PR title format: `<type>(<scope>): <Task title> (#<task-number>)`
 
-The PR description must include the sections from `.github/pull_request_template.md`. Use `Closes #<story-number>` only when the complete Story is finished.
+The PR description must include the sections from `.github/pull_request_template.md`. Use `Closes #<task-number>` when the Task is complete, and close the parent Story only after all its Tasks are complete.
 
 Before opening a PR, run the checks documented in the relevant service `AGENTS.md`.
 
