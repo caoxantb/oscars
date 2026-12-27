@@ -12,9 +12,17 @@ Do not put SQL in handlers or call external providers directly from handlers.
 
 Work on one Camera Story at a time. Before starting a Task, read the sibling Tasks and dependency links.
 
-Independent Tasks can run in parallel and should each target `main`. Dependent Tasks should use stacked pull requests: the first targets `main`, and later pull requests target the previous branch until the chain is ready to merge. Retarget remaining pull requests to `main` after their parent changes merge.
+Independent Tasks can run in parallel and should each target `main`. Dependent Tasks must always use stacked pull requests: the first targets `main`, and later pull requests target the previous branch until the chain is ready to merge. Never target `main` for a dependent Task. Retarget remaining pull requests to `main` after their parent changes merge.
+
+When Cursor provides a stack workflow, create/register the stack there as well as setting the GitHub PR base branches, then verify the full chain in the stack preview.
+
+For stacked PRs targeting a non-default branch, manually link each PR to its Task in GitHub's Development relationship. `Closes #<task-number>` alone is not enough because GitHub ignores closing keywords when the PR does not target the default branch.
 
 Each Task normally produces one branch and one pull request. If a Task is too large for one review, split it into several pull requests while keeping the same Task issue. Close the parent Story only after all of its Tasks are complete.
+
+## Project status
+
+Todo means planned but not started. In Progress means implementation has started. In Review means the Task pull request is open. Done means the pull request is merged and the Task is closed. Update the parent Story and Epic when their work is complete.
 
 ## Planned commands
 
