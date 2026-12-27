@@ -12,6 +12,22 @@ cargo run
 
 The initial service listens on `127.0.0.1:3000` and exposes `GET /health/live`.
 
+## PostgreSQL
+
+From this directory, copy `.env.example` to `.env`, then start PostgreSQL from the repository root:
+
+```bash
+docker compose -f ../infra/docker-compose.yml up -d postgres
+sqlx migrate run
+sqlx migrate info
+```
+
+Stop PostgreSQL with:
+
+```bash
+docker compose -f ../infra/docker-compose.yml down
+```
+
 ## Local checks
 
 Run the complete local check set with:
