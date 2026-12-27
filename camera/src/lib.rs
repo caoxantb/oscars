@@ -1,4 +1,5 @@
 pub mod app;
+pub mod config;
 pub use app::build_app;
 
 pub const SERVICE_NAME: &str = "camera";
