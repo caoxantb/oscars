@@ -20,6 +20,8 @@ From this directory, copy `.env.example` to `.env`, then start PostgreSQL from t
 docker compose -f ../infra/docker-compose.yml up -d postgres
 sqlx migrate run
 sqlx migrate info
+DATABASE_URL=postgres://camera:camera@localhost:5432/camera_dev cargo run --bin migrate
+cargo sqlx prepare --check
 ```
 
 Stop PostgreSQL with:
