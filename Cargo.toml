@@ -1,0 +1,3 @@
+[workspace]
+members = ["camera"]
+resolver = "2"
