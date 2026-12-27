@@ -4,7 +4,8 @@ use tokio::net::TcpListener;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
-    let listener = TcpListener::bind("127.0.0.1:3000").await?;
+    let config = camera::config::AppConfig::from_environment()?;
+    let listener = TcpListener::bind(config.bind_address).await?;
     println!(
         "{} service listening on {}",
         camera::SERVICE_NAME,
