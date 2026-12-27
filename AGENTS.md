@@ -12,9 +12,25 @@ Task issue: implement one coherent part of the parent Story and update the Story
 
 Work on one Story at a time. Before starting a Task, read the sibling Tasks and their dependency links.
 
-Independent Tasks may be worked on in parallel and should target `main` in separate pull requests. Tasks that depend on one another should use stacked pull requests: the first targets `main`, and each later pull request targets the previous branch until the chain is ready to merge. Retarget the remaining pull requests to `main` as their parents merge.
+Independent Tasks may be worked on in parallel and should target `main` in separate pull requests. Chained Tasks must always use stacked pull requests: the first targets `main`, and each later pull request targets the previous branch until the chain is ready to merge. Never target `main` for a dependent Task. Retarget the remaining pull requests to `main` as their parents merge.
+
+When Cursor provides a stack workflow, create/register the stack there as well as setting the GitHub PR base branches. Verify the stack preview shows the complete chain.
+
+For stacked PRs targeting a non-default branch, manually link each PR to its Task in GitHub's Development relationship. `Closes #<task-number>` alone is not enough because GitHub ignores closing keywords when the PR does not target the default branch.
 
 Each Task normally produces one pull request. If a Task is too large for one review, split its implementation into several pull requests while keeping the same Task issue; do not create extra Task issues just to represent those pull requests.
+
+## Project status
+
+Update the GitHub Project status as work moves:
+
+Todo: planned but not started.
+
+In Progress: implementation has started on a branch.
+
+In Review: the Task PR is open and ready for review.
+
+Done: the PR is merged and the Task is closed. Update the parent Story and Epic when their work is complete.
 
 ## Branches
 

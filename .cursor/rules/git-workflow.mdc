@@ -9,7 +9,10 @@ alwaysApply: true
 - Work on one Story at a time and read sibling Tasks and dependency links before starting a Task.
 - Run independent Tasks in parallel with separate pull requests targeting `main`.
 - Use stacked pull requests for dependent Tasks: each later pull request targets the previous branch until the chain is ready to merge, then retarget remaining pull requests to `main`.
+- When Cursor provides a stack workflow, create/register the stack there too and verify the complete chain in the stack preview.
+- For stacked PRs targeting a non-default branch, manually link each PR to its Task in GitHub's Development relationship; closing keywords alone are ignored for non-default targets.
 - A Task normally produces one pull request. If it is too large, split it across several pull requests while keeping the same Task issue.
+- Update the GitHub Project status: Todo before work, In Progress when coding starts, In Review when the PR opens, and Done after merge and issue closure.
 - Branch format: `camera/<issue-number>-<short-kebab-title>`.
 - Commit format: `<type>(<scope>): <imperative summary> (#<issue>)`.
 - Allowed commit types: `feat`, `fix`, `test`, `docs`, `refactor`, `chore`, `ci`.
