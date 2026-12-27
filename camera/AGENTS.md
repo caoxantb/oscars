@@ -26,15 +26,17 @@ Todo means planned but not started. In Progress means implementation has started
 
 ## Planned commands
 
+Run commands from `camera/`.
+
 Format: `cargo fmt --all -- --check`
 
-Check: `cargo check --workspace`
+Check: `cargo check`
 
-Lint: `cargo clippy --workspace --all-targets -- -D warnings`
+Lint: `cargo clippy --all-targets -- -D warnings`
 
-Test: `cargo test --workspace`
+Test: `cargo test`
 
-SQLx: `cargo sqlx prepare --workspace --check`
+SQLx: `cargo sqlx prepare --check`
 
 ## Database safety
 
