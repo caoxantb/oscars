@@ -6,7 +6,9 @@ use tower::ServiceExt;
 
 #[tokio::test]
 async fn live_endpoint_returns_ok() {
-    let response = camera::build_app()
+    let config = camera::config::AppConfig::from_values(Vec::<(String, String)>::new())
+        .expect("default configuration should be valid");
+    let response = camera::build_app(camera::AppState::new(config))
         .oneshot(
             Request::builder()
                 .uri("/health/live")

@@ -1,6 +1,11 @@
 pub mod app;
 pub mod config;
+pub mod error;
+pub mod shutdown;
+pub mod state;
+pub mod telemetry;
 pub use app::build_app;
+pub use state::AppState;
 
 pub const SERVICE_NAME: &str = "camera";
 
