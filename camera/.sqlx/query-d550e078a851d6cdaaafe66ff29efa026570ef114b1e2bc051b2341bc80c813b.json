@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT nomination_id, person_id\n            FROM nomination_people\n            WHERE nomination_id = ANY($1)\n            ORDER BY nomination_id, person_id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "nomination_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "person_id",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8Array"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "d550e078a851d6cdaaafe66ff29efa026570ef114b1e2bc051b2341bc80c813b"
+}

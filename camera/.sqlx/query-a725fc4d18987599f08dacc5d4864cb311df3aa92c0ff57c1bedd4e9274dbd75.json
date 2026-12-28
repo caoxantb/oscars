@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT\n                id,\n                award_instance_id,\n                is_winner,\n                vote_percentage,\n                vote_count,\n                rank,\n                category_data\n            FROM nominations\n            WHERE award_instance_id = $1\n            ORDER BY rank NULLS LAST, id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "award_instance_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_winner",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "vote_percentage",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 4,
+        "name": "vote_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "rank",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "category_data",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "a725fc4d18987599f08dacc5d4864cb311df3aa92c0ff57c1bedd4e9274dbd75"
+}

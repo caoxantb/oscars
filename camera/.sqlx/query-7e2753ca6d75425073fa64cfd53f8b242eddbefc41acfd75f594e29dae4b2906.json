@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT id, ceremony_id, category_id, display_name, display_order\n            FROM award_instances\n            WHERE ceremony_id = $1\n            ORDER BY display_order NULLS LAST, id\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "ceremony_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "category_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "display_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "display_order",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "7e2753ca6d75425073fa64cfd53f8b242eddbefc41acfd75f594e29dae4b2906"
+}
