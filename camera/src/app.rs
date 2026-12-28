@@ -1,7 +1,11 @@
 use axum::{Router, routing::get};
 
-pub fn build_app() -> Router {
-    Router::new().route("/health/live", get(live))
+use crate::state::AppState;
+
+pub fn build_app(state: AppState) -> Router {
+    Router::new()
+        .route("/health/live", get(live))
+        .with_state(state)
 }
 
 async fn live() -> &'static str {
