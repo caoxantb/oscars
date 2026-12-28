@@ -5,6 +5,9 @@ use crate::domain::{
     NominationPerson, Person, PersonCitizenship, SourceRow,
 };
 
+pub mod pg;
+pub use pg::PgRepositories;
+
 #[derive(Debug, Error)]
 pub enum RepositoryError {
     #[error("database operation failed")]

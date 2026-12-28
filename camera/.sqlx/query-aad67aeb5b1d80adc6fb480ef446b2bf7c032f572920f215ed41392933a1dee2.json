@@ -1,0 +1,71 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO source_rows (\n                id,\n                import_run_id,\n                nomination_id,\n                source_key,\n                row_number,\n                row_hash,\n                raw_data,\n                observed_at\n            )\n            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n            RETURNING\n                id,\n                import_run_id,\n                nomination_id,\n                source_key,\n                row_number,\n                row_hash,\n                raw_data,\n                observed_at\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "import_run_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "nomination_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "source_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "row_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "row_hash",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "raw_data",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 7,
+        "name": "observed_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text",
+        "Int4",
+        "Text",
+        "Jsonb",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "aad67aeb5b1d80adc6fb480ef446b2bf7c032f572920f215ed41392933a1dee2"
+}
