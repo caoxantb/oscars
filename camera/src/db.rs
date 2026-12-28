@@ -27,6 +27,6 @@ pub async fn run_migrations(pool: &PgPool) -> Result<(), DatabaseError> {
 mod tests {
     #[test]
     fn baseline_migration_is_embedded() {
-        assert_eq!(super::MIGRATOR.migrations.len(), 2);
+        assert_eq!(super::MIGRATOR.migrations.len(), 3);
     }
 }
