@@ -2,7 +2,7 @@ use thiserror::Error;
 
 use crate::domain::{
     AwardCategory, AwardInstance, Ceremony, Film, Id, ImportRun, Nomination, NominationFilm,
-    NominationPerson, Person, SourceRow,
+    NominationPerson, Person, PersonCitizenship, SourceRow,
 };
 
 #[derive(Debug, Error)]
@@ -47,6 +47,10 @@ pub trait NominationRepository {
 pub trait CatalogRepository {
     async fn find_film(&self, id: Id) -> Result<Option<Film>, RepositoryError>;
     async fn find_person(&self, id: Id) -> Result<Option<Person>, RepositoryError>;
+    async fn list_person_citizenships(
+        &self,
+        person_id: Id,
+    ) -> Result<Vec<PersonCitizenship>, RepositoryError>;
 }
 
 #[allow(async_fn_in_trait)]
