@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            SELECT\n                id,\n                tmdb_id,\n                name,\n                birthday,\n                deathday,\n                tmdb_gender,\n                profile_asset,\n                place_of_birth,\n                wikidata_id\n            FROM people\n            WHERE id = $1\n            ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "tmdb_id",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "birthday",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 4,
+        "name": "deathday",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 5,
+        "name": "tmdb_gender",
+        "type_info": "Int2"
+      },
+      {
+        "ordinal": 6,
+        "name": "profile_asset",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 7,
+        "name": "place_of_birth",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "wikidata_id",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "76400bb25c65f5b5b7ed34bc7468b4505a894233f0dab1db3fb99d94c81be03c"
+}

@@ -2,7 +2,7 @@ use sqlx::{postgres::PgPool, query_as};
 
 use crate::domain::{
     AwardCategory, AwardInstance, Ceremony, Film, Id, ImportRun, Nomination, NominationFilm,
-    NominationPerson, Person, SourceRow,
+    NominationPerson, Person, PersonCitizenship, SourceRow,
 };
 
 use super::{AwardRepository, CatalogRepository, CeremonyRepository, ImportRepository};
@@ -180,8 +180,14 @@ impl CatalogRepository for PgRepositories {
                 tmdb_id,
                 title,
                 original_title,
-                custom_poster_asset,
-                custom_backdrop_asset
+                theatrical_release_date,
+                runtime_minutes,
+                original_language,
+                spoken_language_codes,
+                origin_country_codes,
+                genres,
+                poster_asset,
+                backdrop_asset
             FROM films
             WHERE id = $1
             "#,
@@ -200,14 +206,37 @@ impl CatalogRepository for PgRepositories {
                 id,
                 tmdb_id,
                 name,
-                custom_profile_asset,
-                custom_backdrop_asset
+                birthday,
+                deathday,
+                tmdb_gender,
+                profile_asset,
+                place_of_birth,
+                wikidata_id
             FROM people
             WHERE id = $1
             "#,
             id
         )
         .fetch_optional(&self.pool)
+        .await
+        .map_err(RepositoryError::Database)
+    }
+
+    async fn list_person_citizenships(
+        &self,
+        person_id: Id,
+    ) -> Result<Vec<PersonCitizenship>, RepositoryError> {
+        query_as!(
+            PersonCitizenship,
+            r#"
+            SELECT person_id, country_code
+            FROM person_citizenships
+            WHERE person_id = $1
+            ORDER BY country_code
+            "#,
+            person_id
+        )
+        .fetch_all(&self.pool)
         .await
         .map_err(RepositoryError::Database)
     }
