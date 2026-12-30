@@ -19,6 +19,22 @@ jobs:
   camera:
     name: Camera checks
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgres://camera:camera@localhost:5432/camera_test
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: camera_test
+          POSTGRES_USER: camera
+          POSTGRES_PASSWORD: camera
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U camera -d camera_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: camera
@@ -35,6 +51,9 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: camera
+
+      - name: Install SQLx CLI
+        run: cargo install sqlx-cli --version 0.8.6 --locked --no-default-features --features rustls,postgres
 
       - name: Run Camera checks
         run: ./scripts/check.sh
