@@ -14,6 +14,30 @@ ALTER TABLE people
     ADD CONSTRAINT people_name_not_blank
     CHECK (length(trim(name)) > 0);
 
+ALTER TABLE films
+    ADD CONSTRAINT films_genres_array
+    CHECK (genres IS NULL OR jsonb_typeof(genres) = 'array');
+
+ALTER TABLE films
+    ADD CONSTRAINT films_poster_asset_object
+    CHECK (poster_asset IS NULL OR jsonb_typeof(poster_asset) = 'object');
+
+ALTER TABLE films
+    ADD CONSTRAINT films_backdrop_asset_object
+    CHECK (backdrop_asset IS NULL OR jsonb_typeof(backdrop_asset) = 'object');
+
+ALTER TABLE people
+    ADD CONSTRAINT people_tmdb_gender_range
+    CHECK (tmdb_gender IS NULL OR tmdb_gender BETWEEN 0 AND 3);
+
+ALTER TABLE people
+    ADD CONSTRAINT people_profile_asset_object
+    CHECK (profile_asset IS NULL OR jsonb_typeof(profile_asset) = 'object');
+
+ALTER TABLE person_citizenships
+    ADD CONSTRAINT person_citizenships_country_not_blank
+    CHECK (length(trim(country_code)) > 0);
+
 ALTER TABLE import_runs
     ADD CONSTRAINT import_runs_completed_after_started
     CHECK (completed_at IS NULL OR completed_at >= started_at);
